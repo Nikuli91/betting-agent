@@ -2,8 +2,22 @@
 
 CLV = paras kerroin käyttäjän välittäjillä (pörsseissä palkkio vähennetty) · terävä katteeton sulkeutuminen − 1.
 Sulkeutuminen football-datasta (Pinnacle → Betfair Exchange → markkinakeskiarvo). LV = bootstrap ottelupäivittäin.
-Signaaleja 397, joista 129 odottaa sulkeutumiskerrointa. Arvioituja paperivetoja 11 (portti: ≥ 300,
-keskimääräinen CLV > 0 ja 95 %:n alaraja > 0).
+Signaaleja 407, joista 139 odottaa sulkeutumiskerrointa. Arvioituja paperivetoja 11.
+
+## Portti
+
+**Ennalta kirjattu 2026-11-29.** Päätöspäivä 2027-01-30. Malli `paper-v1` (jäädytetty). Yksikkö: kaikki lukitut EV ≥ 0 -signaalit. Pari läpäisee, jos n ≥ 300, CLV ka. > 0 ja 99.17 %:n (Bonferroni, 6 paria) klusteroidun bootstrap-välin alaraja > 0. **Väliaikainen tila: päätöstä ei tehdä ennen päätöspäivää, eikä mitään muuteta näiden lukujen perusteella.**
+
+| strategia         | markkina   |   n |   tavoite n | CLV ka.   | 99.17 % LV     | tila     |
+|:------------------|:-----------|----:|------------:|:----------|:---------------|:---------|
+| markkina          | 1x2        |  92 |         300 | -0.53 %   | [-6.08, +1.95] | n kesken |
+| markkina          | ou25       |   4 |         300 | +3.06 %   | [-3.47, +7.54] | n kesken |
+| Kaunitz           | 1x2        |  88 |         300 | -0.31 %   | [-1.98, +1.91] | n kesken |
+| Kaunitz           | ou25       |   1 |         300 | -3.47 %   | [-3.47, -3.47] | n kesken |
+| kerroinliikemalli | 1x2        |  78 |         300 | -0.50 %   | [-3.84, +1.02] | n kesken |
+| kerroinliikemalli | ou25       |   5 |         300 | +4.07 %   | [-3.47, +7.54] | n kesken |
+
+## Kaikki strategiat (tiedoksi, 95 % LV)
 
 | strategia         | markkina   | joukko             |   n | CLV ka.   | 95 % LV         |   ka. kerroin | välittäjät                                                            |
 |:------------------|:-----------|:-------------------|----:|:----------|:----------------|--------------:|:----------------------------------------------------------------------|
