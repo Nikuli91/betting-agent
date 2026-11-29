@@ -1,11 +1,11 @@
 # Kokeilu A2 – tulokset
 
-Ehdot: [model_a2.md](model_a2.md) (kirjattu ennen ajoa). Commit `25f80f195bf8b62fe7b7209aedfa82386ebb43ec`.
+Ehdot: [model_a2.md](model_a2.md) (kirjattu ennen ajoa). Commit `52c59e025c621a0b2ca7d1ca6d0176bb1c348212`.
 Opetus [2020, 2021, 2022], validointi [2023]. Testikaudet eivät ole mukana.
 
 ## Johtopäätös
 
-**3/14 paria läpäisi.** Läpäisseet parit lisätään paperiajoon omalla versiotunnisteella (ei vaikuta paperikauden porttiin).
+**0/14 paria läpäisi.** Ennalta kirjatun säännön mukaan kokeilu lopetetaan, eikä tilastomallia viritetä enempää.
 
 ## 1. Läpäisy (ensisijainen mittari)
 
@@ -14,22 +14,27 @@ LV = klusteroitu bootstrap kierroksittain (2000 toistoa), Bonferroni 14 paria.
 Siirto = opetuskausilla sovitetun w:n parannus validointikauden ristientropiaan (×1000, > 0 = parempi).
 Läpäisy vaatii: LV:n alaraja > 0 **ja** siirto > 0.
 
-| sarja        | markkina   |   n (validointi) |      w | 99.64 % LV     |   w (opetus) |   siirto ×1000 | tulos   |
-|:-------------|:-----------|-----------------:|-------:|:---------------|-------------:|---------------:|:--------|
-| EPL          | 1x2        |              380 | 0.0000 | [0.000, 0.045] |       0.0194 |        -0.0156 | ei läpi |
-| EPL          | ou25       |              380 | 0.0019 | [0.000, 0.069] |       0.0268 |        -0.0041 | ei läpi |
-| BUNDESLIGA   | 1x2        |              306 | 0.0289 | [0.000, 0.099] |       0.0545 |         0.0017 | LÄPI    |
-| BUNDESLIGA   | ou25       |              306 | 0.0000 | [0.000, 0.068] |       0.0218 |        -0.0088 | ei läpi |
-| LALIGA       | 1x2        |              380 | 0.0000 | [0.000, 0.023] |       0.0000 |        -0.0000 | ei läpi |
-| LALIGA       | ou25       |              380 | 0.0000 | [0.000, 0.037] |       0.0033 |        -0.0032 | ei läpi |
-| SERIEA       | 1x2        |              380 | 0.0689 | [0.000, 0.189] |       0.0121 |         0.0121 | LÄPI    |
-| SERIEA       | ou25       |              380 | 0.0000 | [0.000, 0.062] |       0.0654 |        -0.0359 | ei läpi |
-| LIGUE1       | 1x2        |              306 | 0.0222 | [0.000, 0.087] |       0.0449 |        -0.0002 | ei läpi |
-| LIGUE1       | ou25       |              306 | 0.0301 | [0.000, 0.141] |       0.0068 |         0.0016 | LÄPI    |
-| CHAMPIONSHIP | 1x2        |              552 | 0.0000 | [0.000, 0.031] |       0.0000 |        -0.0000 | ei läpi |
-| CHAMPIONSHIP | ou25       |              552 | 0.0000 | [0.000, 0.006] |       0.0044 |        -0.0034 | ei läpi |
-| EREDIVISIE   | 1x2        |              306 | 0.0000 | [0.000, 0.035] |       0.0000 |        -0.0000 | ei läpi |
-| EREDIVISIE   | ou25       |              306 | 0.0000 | [0.000, 0.081] |       0.0280 |        -0.0185 | ei läpi |
+**Toteutusvirheen korjaus:** ensimmäisessä ajossa (commit `25f80f1`) kolme paria "läpäisi", koska painon
+optimoija palauttaa nollan sijaan noin 0,000006 ja alaraja oli siksi muodollisesti > 0. Ehto tarkoittaa aidosti
+positiivista painoa, joten alarajaa verrataan nyt toleranssiin 0.001 (optimoijan tarkkuus 0,00001). Ehtoa
+itsessään ei muutettu. Alaraja näytetään kuudella desimaalilla.
+
+| sarja        | markkina   |   n (validointi) |      w | 99.64 % LV        |   w (opetus) |   siirto ×1000 | tulos   |
+|:-------------|:-----------|-----------------:|-------:|:------------------|-------------:|---------------:|:--------|
+| EPL          | 1x2        |              380 | 0.0000 | [0.000006, 0.045] |       0.0194 |        -0.0156 | ei läpi |
+| EPL          | ou25       |              380 | 0.0019 | [0.000006, 0.069] |       0.0268 |        -0.0041 | ei läpi |
+| BUNDESLIGA   | 1x2        |              306 | 0.0289 | [0.000006, 0.099] |       0.0545 |         0.0017 | ei läpi |
+| BUNDESLIGA   | ou25       |              306 | 0.0000 | [0.000006, 0.068] |       0.0218 |        -0.0088 | ei läpi |
+| LALIGA       | 1x2        |              380 | 0.0000 | [0.000006, 0.023] |       0.0000 |        -0.0000 | ei läpi |
+| LALIGA       | ou25       |              380 | 0.0000 | [0.000006, 0.037] |       0.0033 |        -0.0032 | ei läpi |
+| SERIEA       | 1x2        |              380 | 0.0689 | [0.000006, 0.189] |       0.0121 |         0.0121 | ei läpi |
+| SERIEA       | ou25       |              380 | 0.0000 | [0.000006, 0.062] |       0.0654 |        -0.0359 | ei läpi |
+| LIGUE1       | 1x2        |              306 | 0.0222 | [0.000006, 0.087] |       0.0449 |        -0.0002 | ei läpi |
+| LIGUE1       | ou25       |              306 | 0.0301 | [0.000006, 0.141] |       0.0068 |         0.0016 | ei läpi |
+| CHAMPIONSHIP | 1x2        |              552 | 0.0000 | [0.000006, 0.031] |       0.0000 |        -0.0000 | ei läpi |
+| CHAMPIONSHIP | ou25       |              552 | 0.0000 | [0.000006, 0.006] |       0.0044 |        -0.0034 | ei läpi |
+| EREDIVISIE   | 1x2        |              306 | 0.0000 | [0.000006, 0.035] |       0.0000 |        -0.0000 | ei läpi |
+| EREDIVISIE   | ou25       |              306 | 0.0000 | [0.000006, 0.081] |       0.0280 |        -0.0185 | ei läpi |
 
 ## 2. Valitut parametrit (opetuskausilla)
 
