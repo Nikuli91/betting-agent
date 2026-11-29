@@ -130,3 +130,19 @@ paper:
   movement_train_seasons: [2020, 2021, 2022, 2023, 2024, 2025]
   log_path: paper/forecast_log.jsonl
   report_dir: paper/reports
+
+# Paperikauden portti, ennalta kirjattu 2026-11-29 (käyttäjä hyväksyi). Ei muuteta tulosten perusteella.
+paper_gate:
+  preregistered_at: "2026-11-29"
+  decision_date: "2027-01-30"      # 12 viikkoa paperikauden alusta (7.11.2026)
+  model_version: paper-v1          # jäädytetty; vain virhekorjaukset sallittu, ne kirjataan
+  unit: signals                    # kaikki lukitut EV ≥ 0 -signaalit, ei vain kynnyksen ylittäviä vetoja
+  combos:                          # ennalta kiinnitetyt strategia × markkina -parit
+    - [markkina, 1x2]
+    - [markkina, ou25]
+    - [Kaunitz, 1x2]
+    - [Kaunitz, ou25]
+    - [kerroinliikemalli, 1x2]
+    - [kerroinliikemalli, ou25]
+  min_n: 300
+  family_alpha: 0.05               # Bonferroni: kunkin parin LV = 1 − 0,05/6, alaraja > 0

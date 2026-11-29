@@ -187,7 +187,14 @@ Jokainen vaihe päättyy porttiin. Pysähdy portilla, näytä tulokset käyttäj
 4. **Yhdistäminen, kalibrointi ja vertailustrategiat.** Pooli, kalibrointi, Kaunitz, dekorreloitu malli, CLV backtestissä. *Portti:* raportti, josta näkee, millä strategialla (jos millään) historiallinen CLV on positiivinen **käyttäjän pelattavissa olevilla kertoimilla**. Max/keskiarvo-kertoimilla laskettu tulos raportoidaan erikseen ylärajana. Jos CLV ei ole positiivinen millään, kerro se suoraan ja ehdota seuraavaa askelta.
 5. **Agentti ja raportti.** `odds_api.py`, `news_extract.py`, `report.py`, `agent/run.py`, CLI. Ajo kahdesti ottelupäivänä: aamulla ja noin 60 min ennen aloitusta (lukitus). *Portti:* kaksi kierrosta ilman käsityötä; raportti `reports/<päivä>.md`.
 6. **Paperikausi 8–12 viikkoa, malli C ja jatkuva oppiminen (vain ydin).** Kaikki vihjeet lukitaan, rahaa ei laiteta. Malli C lisätään ja sen vaikutus mitataan w:llä. Oppimisen tasot 1–4 (kohta 8b) otetaan käyttöön, ja niiden toiminta näkyy raportissa.
-   - *Portti:* ≥ 300 paperivetoa, keskimääräinen CLV > 0 (määritelmä kohdassa 7) ja bootstrapin 95 %:n alaraja > 0.
+   - *Portti (ennalta kirjattu 29.11.2026, käyttäjä hyväksyi; korvaa aiemman "≥ 300 paperivetoa" -ehdon, joka olisi täyttynyt nykyvauhdilla, noin 6 vetoa viikossa, vasta noin vuodessa):*
+     - **Yksikkö:** kaikki lukitut EV ≥ 0 -signaalit jäädytetyllä mallilla `paper-v1`, ei vain kynnyksen ylittäviä vetoja.
+     - **Parit:** ennalta kiinnitetyt kuusi strategia × markkina -paria (markkina, Kaunitz, kerroinliikemalli × 1X2, yli/alle).
+     - **Läpäisy:** pari läpäisee, jos n ≥ 300, keskimääräinen CLV > 0 (määritelmä kohdassa 7) ja Bonferroni-korjatun (1 − 0,05/6 ≈ 99,17 %) ottelupäivittäin klusteroidun bootstrap-välin alaraja > 0.
+     - **Päätöspäivä 30.1.2027** (12 viikkoa paperikauden alusta). Mukaan otetaan signaalit, jotka on lukittu viimeistään silloin. Sitä ennen raportoitu tila on väliaikainen, eikä strategioita, kynnyksiä tai portin ehtoja muuteta tulosten perusteella. Virhekorjaukset sallitaan, ja ne kirjataan.
+     - **Seuraukset:** jos jokin pari läpäisee, käyttäjä voi harkita pieniä oikeita panoksia vain sillä parilla (¼ Kelly ja kohdan 12 rajat). Jos mikään ei läpäise, johtopäätös on, ettei käyttäjän välittäjillä ole hyödynnettävää etua, eikä rahaa laiteta.
+     - Malli C, oppimisen tasot 2–4 ja isot voitot odottavat portin tulosta. Käyttäjällä ei ole muita välittäjiä (29.11.2026).
+     - Raportti: `paper/reports/clv.md`, osio "Portti".
 7. **Isot voitot -moduulit.** Aloitetaan vasta, kun vaiheen 6 portti on läpäisty: isot voitot käyttävät ytimen todennäköisyyksiä, joten ilman todettua etua ytimessä niiden rakentaminen on hukkatyötä. `accumulators.py`, `pools.py`. *Portti:* yksikkötestit EV-kaavoille ja jälkitesti yhdistelmävedoille historiallisilla kertoimilla.
 8. **Isot voitot paperilla.** *Portti:* jokaisen paperilla pelatun rivin EV-ennuste on tallennettu ja verrattu toteumaan.
 ## 10. Päivittäinen raportti (`reports/YYYY-MM-DD.md`)

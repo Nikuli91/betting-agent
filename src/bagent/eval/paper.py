@@ -49,7 +49,7 @@ def signals_frame(con: duckdb.DuckDBPyConnection, log_path: Path | None = None) 
         p = json.loads(r["payload"])
         for s in p["signals"]:
             rows.append({"match_id": r["match_id"], "kickoff_utc": r["kickoff_utc"], "created_at": r["created_at"],
-                         **s})
+                         "model_version": r["model_version"], **s})
     df = pd.DataFrame(rows)
     if df.empty:
         return df
@@ -84,6 +84,45 @@ def summary(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def gate_table(df: pd.DataFrame, today: str | None = None) -> tuple[pd.DataFrame, str]:
+    """Ennalta kirjattu portti (settings.paper_gate, 29.11.2026).
+
+    Yksikkö: kaikki lukitut EV ≥ 0 -signaalit jäädytetyllä malliversiolla, lukittu viimeistään päätöspäivänä.
+    Pari läpäisee, jos n ≥ min_n, CLV-keskiarvo > 0 ja Bonferroni-korjatun (1 − α/k) klusteroidun
+    bootstrap-välin alaraja > 0. Päätös tehdään vasta päätöspäivänä; sitä ennen tila on väliaikainen.
+    """
+    g = settings()["paper_gate"]
+    k = len(g["combos"])
+    alpha = g["family_alpha"] / k
+    cutoff = pd.Timestamp(g["decision_date"], tz="UTC") + pd.Timedelta(days=1)
+    today = pd.Timestamp(today or pd.Timestamp.now(tz="UTC").date().isoformat(), tz="UTC")
+    d = df[(df["model_version"] == g["model_version"]) & df["clv"].notna()
+           & (pd.to_datetime(df["created_at"], utc=True) < cutoff)]
+    rows = []
+    for strategy, market in g["combos"]:
+        h = d[(d["strategy"] == strategy) & (d["market"] == market)]
+        n = len(h)
+        if n:
+            lo, hi = cl.cluster_bootstrap_mean(h["clv"].to_numpy(), h["day"].to_numpy(), alpha=alpha)
+            mean = float(h["clv"].mean())
+        else:
+            lo = hi = mean = np.nan
+        passed = n >= g["min_n"] and mean > 0 and lo > 0
+        status = "LÄPI" if passed else ("n kesken" if n < g["min_n"] else "ei läpi")
+        rows.append({"strategia": strategy, "markkina": market, "n": n, "tavoite n": g["min_n"],
+                     "CLV ka.": f"{100 * mean:+.2f} %" if n else "–",
+                     f"{100 * (1 - alpha):.2f} % LV": f"[{100 * lo:+.2f}, {100 * hi:+.2f}]" if n else "–",
+                     "tila": status})
+    final = today >= pd.Timestamp(g["decision_date"], tz="UTC")
+    head = (f"**Ennalta kirjattu {g['preregistered_at']}.** Päätöspäivä {g['decision_date']}. "
+            f"Malli `{g['model_version']}` (jäädytetty). Yksikkö: kaikki lukitut EV ≥ 0 -signaalit. "
+            f"Pari läpäisee, jos n ≥ {g['min_n']}, CLV ka. > 0 ja {100 * (1 - alpha):.2f} %:n "
+            f"(Bonferroni, {k} paria) klusteroidun bootstrap-välin alaraja > 0. "
+            + ("**Tämä on lopullinen tila.**" if final else
+               "**Väliaikainen tila: päätöstä ei tehdä ennen päätöspäivää, eikä mitään muuteta näiden lukujen perusteella.**"))
+    return pd.DataFrame(rows), head
+
+
 def write(con: duckdb.DuckDBPyConnection) -> Path:
     df = signals_frame(con)
     path = ROOT / settings()["paper"]["report_dir"] / "clv.md"
@@ -94,12 +133,20 @@ def write(con: duckdb.DuckDBPyConnection) -> Path:
     n_bets = int((df["bet"] & df["clv"].notna()).sum())
     pending = int(df["clv"].isna().sum())
     s = summary(df)
+    gate, gate_head = gate_table(df)
     path.write_text(f"""# Paperikauden CLV
 
 CLV = paras kerroin käyttäjän välittäjillä (pörsseissä palkkio vähennetty) · terävä katteeton sulkeutuminen − 1.
 Sulkeutuminen football-datasta (Pinnacle → Betfair Exchange → markkinakeskiarvo). LV = bootstrap ottelupäivittäin.
-Signaaleja {len(df)}, joista {pending} odottaa sulkeutumiskerrointa. Arvioituja paperivetoja {n_bets} (portti: ≥ 300,
-keskimääräinen CLV > 0 ja 95 %:n alaraja > 0).
+Signaaleja {len(df)}, joista {pending} odottaa sulkeutumiskerrointa. Arvioituja paperivetoja {n_bets}.
+
+## Portti
+
+{gate_head}
+
+{gate.to_markdown(index=False)}
+
+## Kaikki strategiat (tiedoksi, 95 % LV)
 
 {s.to_markdown(index=False) if not s.empty else "Ei vielä arvioitavia signaaleja (sulkeutumiskertoimet päivittyvät football-dataan viiveellä)."}
 """, encoding="utf-8")
