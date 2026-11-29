@@ -27,3 +27,16 @@ def test_blend_respects_xg_availability():
     # b:n tulos on saatavilla, mutta xG vasta myöhemmin -> b putoaa pois blend-opetusjoukosta
     t = ma.training_set(_hist(), "EPL", utc(2023, 8, 20, 0), DCParams(variant="blend", alpha=0.5))
     assert list(t["match_id"]) == ["a"]
+
+
+def test_fit_w_boundary_is_below_tolerance():
+    """Kun oikea paino on 0, optimoija palauttaa ~1e-5 – läpäisyehdon toleranssin pitää olla tätä suurempi."""
+    import numpy as np
+
+    from bagent.eval.model_a2 import W_TOL
+    from bagent.models import pooling as pl
+    rng = np.random.default_rng(0)
+    e = rng.dirichlet([5, 3, 3], 400)
+    a = rng.dirichlet([5, 3, 3], 400)
+    w = pl.fit_w(a, e, e)
+    assert 0 <= w < W_TOL

@@ -31,6 +31,10 @@ TAU_EARLY = 10.0
 N_PAIRS = 14
 FAMILY_ALPHA = 0.05
 N_BOOT = 2000
+# Toteutusvirheen korjaus (29.11.2026, ensimmäisen ajon jälkeen): pooling.fit_w (bounded, xatol 1e-5) palauttaa
+# reunalla noin 6e-6 eikä tasan 0, jolloin "alaraja > 0" täyttyi pyöristysvirheestä. Ehto tarkoittaa aidosti
+# positiivista painoa, joten alarajaa verrataan optimoijan tarkkuutta selvästi suurempaan toleranssiin.
+W_TOL = 1e-3
 
 
 def _params(alpha: float, xi: float) -> DCParams:
@@ -79,9 +83,9 @@ def evaluate_league(con, h, league: str, prm: DCParams, s: dict, q: float) -> tu
         lo, hi = float(np.quantile(ws, q / 2)), float(np.quantile(ws, 1 - q / 2))
         w_tr = pl.fit_w(A_tr, E_tr, C_tr)
         transfer = 1000 * (pl.cross_entropy(E, C) - pl.cross_entropy(pl.pool(A, E, w_tr), C))
-        passed = lo > 0 and transfer > 0
+        passed = lo > W_TOL and transfer > 0
         res.append({"sarja": league, "markkina": mkt, "n (validointi)": len(A), "w": w,
-                    f"{100 * (1 - q):.2f} % LV": f"[{lo:.3f}, {hi:.3f}]", "w (opetus)": w_tr,
+                    f"{100 * (1 - q):.2f} % LV": f"[{lo:.6f}, {hi:.3f}]", "w (opetus)": w_tr,
                     "siirto ×1000": transfer, "tulos": "LÄPI" if passed else "ei läpi"})
         # Tiedoksi: lopputulos kohteena ja log loss
         w1 = pl.fit_w(A, E, Y)
@@ -135,6 +139,11 @@ w mallissa p ∝ p_A2^w · p_aikainen_terävä^(1−w), kohde = katteeton teräv
 LV = klusteroitu bootstrap kierroksittain ({N_BOOT} toistoa), Bonferroni {N_PAIRS} paria.
 Siirto = opetuskausilla sovitetun w:n parannus validointikauden ristientropiaan (×1000, > 0 = parempi).
 Läpäisy vaatii: LV:n alaraja > 0 **ja** siirto > 0.
+
+**Toteutusvirheen korjaus:** ensimmäisessä ajossa (commit `25f80f1`) kolme paria "läpäisi", koska painon
+optimoija palauttaa nollan sijaan noin 0,000006 ja alaraja oli siksi muodollisesti > 0. Ehto tarkoittaa aidosti
+positiivista painoa, joten alarajaa verrataan nyt toleranssiin {W_TOL} (optimoijan tarkkuus 0,00001). Ehtoa
+itsessään ei muutettu. Alaraja näytetään kuudella desimaalilla.
 
 {res.to_markdown(**f4)}
 
