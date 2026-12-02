@@ -2,7 +2,7 @@
 
 CLV = paras kerroin käyttäjän välittäjillä (pörsseissä palkkio vähennetty) · terävä katteeton sulkeutuminen − 1.
 Sulkeutuminen football-datasta (Pinnacle → Betfair Exchange → markkinakeskiarvo). LV = bootstrap ottelupäivittäin.
-Signaaleja 409, joista 12 odottaa sulkeutumiskerrointa. Arvioituja paperivetoja 18.
+Signaaleja 431, joista 24 odottaa sulkeutumiskerrointa. Arvioituja paperivetoja 18.
 
 ## Portti
 
@@ -10,22 +10,22 @@ Signaaleja 409, joista 12 odottaa sulkeutumiskerrointa. Arvioituja paperivetoja 
 
 | strategia         | markkina   |   n |   tavoite n | CLV ka.   | 99.17 % LV     | tila     |
 |:------------------|:-----------|----:|------------:|:----------|:---------------|:---------|
-| markkina          | 1x2        | 136 |         300 | -1.25 %   | [-4.70, +1.32] | n kesken |
+| markkina          | 1x2        | 139 |         300 | -1.29 %   | [-4.34, +1.26] | n kesken |
 | markkina          | ou25       |   5 |         300 | +2.29 %   | [-3.47, +7.54] | n kesken |
-| Kaunitz           | 1x2        | 128 |         300 | -0.47 %   | [-2.42, +1.09] | n kesken |
-| Kaunitz           | ou25       |   3 |         300 | -0.24 %   | [-3.47, +1.95] | n kesken |
-| kerroinliikemalli | 1x2        | 118 |         300 | -0.65 %   | [-2.85, +1.33] | n kesken |
+| Kaunitz           | 1x2        | 131 |         300 | -0.47 %   | [-2.22, +1.14] | n kesken |
+| Kaunitz           | ou25       |   4 |         300 | +1.00 %   | [-3.47, +4.01] | n kesken |
+| kerroinliikemalli | 1x2        | 121 |         300 | -0.64 %   | [-2.74, +1.16] | n kesken |
 | kerroinliikemalli | ou25       |   7 |         300 | +3.07 %   | [-2.40, +6.42] | n kesken |
 
 ## Kaikki strategiat (tiedoksi, 95 % LV)
 
 | strategia         | markkina   | joukko             |   n | CLV ka.   | 95 % LV        |   ka. kerroin | välittäjät                                                                           |
 |:------------------|:-----------|:-------------------|----:|:----------|:---------------|--------------:|:-------------------------------------------------------------------------------------|
-| Kaunitz           | 1x2        | signaali (EV ≥ 0)  | 128 | -0.47 %   | [-1.84, +0.66] |          2.35 | matchbook 60, unibet_se 40, coolbet 12, leovegas_se 12, betfair_ex_eu 4              |
-| Kaunitz           | ou25       | signaali (EV ≥ 0)  |   3 | -0.24 %   | [-3.47, +1.95] |          2.06 | matchbook 3                                                                          |
+| Kaunitz           | 1x2        | signaali (EV ≥ 0)  | 131 | -0.47 %   | [-1.76, +0.58] |          2.38 | matchbook 62, unibet_se 41, coolbet 12, leovegas_se 12, betfair_ex_eu 4              |
+| Kaunitz           | ou25       | signaali (EV ≥ 0)  |   4 | +1.00 %   | [-2.11, +3.73] |          2.03 | matchbook 4                                                                          |
 | kerroinliikemalli | 1x2        | veto (EV ≥ kynnys) |   4 | +3.23 %   | [+2.50, +5.42] |          5.71 | unibet_se 3, matchbook 1                                                             |
-| kerroinliikemalli | 1x2        | signaali (EV ≥ 0)  | 118 | -0.65 %   | [-2.23, +0.80] |          3.49 | unibet_se 63, matchbook 30, leovegas_se 17, coolbet 8                                |
+| kerroinliikemalli | 1x2        | signaali (EV ≥ 0)  | 121 | -0.64 %   | [-2.19, +0.81] |          3.48 | unibet_se 65, matchbook 31, leovegas_se 17, coolbet 8                                |
 | kerroinliikemalli | ou25       | signaali (EV ≥ 0)  |   7 | +3.07 %   | [-0.81, +5.44] |          1.96 | matchbook 4, unibet_se 2, coolbet 1                                                  |
 | markkina          | 1x2        | veto (EV ≥ kynnys) |  14 | -2.49 %   | [-9.37, +3.27] |          6.45 | unibet_se 9, matchbook 5                                                             |
-| markkina          | 1x2        | signaali (EV ≥ 0)  | 136 | -1.25 %   | [-3.69, +0.69] |          3.62 | unibet_se 63, matchbook 42, leovegas_se 19, coolbet 10, nordicbet 1, betfair_ex_eu 1 |
+| markkina          | 1x2        | signaali (EV ≥ 0)  | 139 | -1.29 %   | [-3.68, +0.62] |          3.6  | unibet_se 65, matchbook 43, leovegas_se 19, coolbet 10, nordicbet 1, betfair_ex_eu 1 |
 | markkina          | ou25       | signaali (EV ≥ 0)  |   5 | +2.29 %   | [-2.13, +5.46] |          1.95 | unibet_se 2, matchbook 2, coolbet 1                                                  |
