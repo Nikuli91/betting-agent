@@ -195,6 +195,7 @@ Jokainen vaihe päättyy porttiin. Pysähdy portilla, näytä tulokset käyttäj
      - **Seuraukset:** jos jokin pari läpäisee, käyttäjä voi harkita pieniä oikeita panoksia vain sillä parilla (¼ Kelly ja kohdan 12 rajat). Jos mikään ei läpäise, johtopäätös on, ettei käyttäjän välittäjillä ole hyödynnettävää etua, eikä rahaa laiteta.
      - Malli C, oppimisen tasot 2–4 ja isot voitot odottavat portin tulosta. Käyttäjällä ei ole muita välittäjiä (29.11.2026).
      - Raportti: `paper/reports/clv.md`, osio "Portti".
+   - *Kokeilu A2 (29.11.2026):* jalostettu tilastomalli (maalien ja xG:n yhdistelmä, kaikki seitsemän sarjaa) ei ennustanut markkinan liikettä yhdessäkään 14 sarja × markkina -parista ennalta kirjatulla ehdolla. Ehtojen mukaisesti tilastomallia ei viritetä enempää. Ks. `docs/experiments/model_a2.md` ja `model_a2_results.md`.
 7. **Isot voitot -moduulit.** Aloitetaan vasta, kun vaiheen 6 portti on läpäisty: isot voitot käyttävät ytimen todennäköisyyksiä, joten ilman todettua etua ytimessä niiden rakentaminen on hukkatyötä. `accumulators.py`, `pools.py`. *Portti:* yksikkötestit EV-kaavoille ja jälkitesti yhdistelmävedoille historiallisilla kertoimilla.
 8. **Isot voitot paperilla.** *Portti:* jokaisen paperilla pelatun rivin EV-ennuste on tallennettu ja verrattu toteumaan.
 ## 10. Päivittäinen raportti (`reports/YYYY-MM-DD.md`)

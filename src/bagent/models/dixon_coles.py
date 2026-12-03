@@ -31,7 +31,8 @@ class DCParams:
     tau_ridge: float = 0.5       # pieni kutistus aina (vakaus)
     early_rounds: int = 6
     window_days: int = 4 * 365
-    variant: str = "goals"       # goals | xg
+    variant: str = "goals"       # goals | xg | blend
+    alpha: float = 1.0           # blend: y = α · maalit + (1 − α) · xG (malli A2)
 
 
 @dataclass
