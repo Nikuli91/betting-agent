@@ -2,7 +2,7 @@
 
 CLV = paras kerroin käyttäjän välittäjillä (pörsseissä palkkio vähennetty) · terävä katteeton sulkeutuminen − 1.
 Sulkeutuminen football-datasta (Pinnacle → Betfair Exchange → markkinakeskiarvo). LV = bootstrap ottelupäivittäin.
-Signaaleja 432, joista 25 odottaa sulkeutumiskerrointa. Arvioituja paperivetoja 18.
+Signaaleja 529, joista 97 odottaa sulkeutumiskerrointa. Arvioituja paperivetoja 18.
 
 ## Portti
 
@@ -10,22 +10,22 @@ Signaaleja 432, joista 25 odottaa sulkeutumiskerrointa. Arvioituja paperivetoja 
 
 | strategia         | markkina   |   n |   tavoite n | CLV ka.   | 99.17 % LV     | tila     |
 |:------------------|:-----------|----:|------------:|:----------|:---------------|:---------|
-| markkina          | 1x2        | 139 |         300 | -1.29 %   | [-4.34, +1.26] | n kesken |
+| markkina          | 1x2        | 147 |         300 | -1.04 %   | [-3.79, +1.38] | n kesken |
 | markkina          | ou25       |   5 |         300 | +2.29 %   | [-3.47, +7.54] | n kesken |
-| Kaunitz           | 1x2        | 131 |         300 | -0.47 %   | [-2.22, +1.14] | n kesken |
+| Kaunitz           | 1x2        | 139 |         300 | -0.37 %   | [-2.29, +1.09] | n kesken |
 | Kaunitz           | ou25       |   4 |         300 | +1.00 %   | [-3.47, +4.01] | n kesken |
-| kerroinliikemalli | 1x2        | 121 |         300 | -0.64 %   | [-2.74, +1.16] | n kesken |
+| kerroinliikemalli | 1x2        | 130 |         300 | -0.48 %   | [-2.33, +1.30] | n kesken |
 | kerroinliikemalli | ou25       |   7 |         300 | +3.07 %   | [-2.40, +6.42] | n kesken |
 
 ## Kaikki strategiat (tiedoksi, 95 % LV)
 
 | strategia         | markkina   | joukko             |   n | CLV ka.   | 95 % LV        |   ka. kerroin | välittäjät                                                                           |
 |:------------------|:-----------|:-------------------|----:|:----------|:---------------|--------------:|:-------------------------------------------------------------------------------------|
-| Kaunitz           | 1x2        | signaali (EV ≥ 0)  | 131 | -0.47 %   | [-1.76, +0.58] |          2.38 | matchbook 62, unibet_se 41, coolbet 12, leovegas_se 12, betfair_ex_eu 4              |
+| Kaunitz           | 1x2        | signaali (EV ≥ 0)  | 139 | -0.37 %   | [-1.66, +0.68] |          2.38 | matchbook 65, unibet_se 45, coolbet 13, leovegas_se 12, betfair_ex_eu 4              |
 | Kaunitz           | ou25       | signaali (EV ≥ 0)  |   4 | +1.00 %   | [-2.11, +3.73] |          2.03 | matchbook 4                                                                          |
 | kerroinliikemalli | 1x2        | veto (EV ≥ kynnys) |   4 | +3.23 %   | [+2.50, +5.42] |          5.71 | unibet_se 3, matchbook 1                                                             |
-| kerroinliikemalli | 1x2        | signaali (EV ≥ 0)  | 121 | -0.64 %   | [-2.19, +0.81] |          3.48 | unibet_se 65, matchbook 31, leovegas_se 17, coolbet 8                                |
+| kerroinliikemalli | 1x2        | signaali (EV ≥ 0)  | 130 | -0.48 %   | [-1.91, +0.91] |          3.46 | unibet_se 70, matchbook 32, leovegas_se 17, coolbet 11                               |
 | kerroinliikemalli | ou25       | signaali (EV ≥ 0)  |   7 | +3.07 %   | [-0.81, +5.44] |          1.96 | matchbook 4, unibet_se 2, coolbet 1                                                  |
 | markkina          | 1x2        | veto (EV ≥ kynnys) |  14 | -2.49 %   | [-9.37, +3.27] |          6.45 | unibet_se 9, matchbook 5                                                             |
-| markkina          | 1x2        | signaali (EV ≥ 0)  | 139 | -1.29 %   | [-3.68, +0.62] |          3.6  | unibet_se 65, matchbook 43, leovegas_se 19, coolbet 10, nordicbet 1, betfair_ex_eu 1 |
+| markkina          | 1x2        | signaali (EV ≥ 0)  | 147 | -1.04 %   | [-3.21, +0.86] |          3.57 | unibet_se 70, matchbook 44, leovegas_se 19, coolbet 12, nordicbet 1, betfair_ex_eu 1 |
 | markkina          | ou25       | signaali (EV ≥ 0)  |   5 | +2.29 %   | [-2.13, +5.46] |          1.95 | unibet_se 2, matchbook 2, coolbet 1                                                  |
