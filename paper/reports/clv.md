@@ -2,7 +2,7 @@
 
 CLV = paras kerroin käyttäjän välittäjillä (pörsseissä palkkio vähennetty) · terävä katteeton sulkeutuminen − 1.
 Sulkeutuminen football-datasta (Pinnacle → Betfair Exchange → markkinakeskiarvo). LV = bootstrap ottelupäivittäin.
-Signaaleja 529, joista 97 odottaa sulkeutumiskerrointa. Arvioituja paperivetoja 18.
+Signaaleja 579, joista 147 odottaa sulkeutumiskerrointa. Arvioituja paperivetoja 18.
 
 ## Portti
 
