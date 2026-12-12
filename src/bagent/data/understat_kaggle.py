@@ -18,7 +18,8 @@ from bagent.config import RAW_DIR, leagues_sql, settings
 from bagent.data.team_names import to_canonical
 
 RAW_PATH = RAW_DIR / "understat_kaggle" / "game_stats.csv"
-LEAGUE_MAP = {"EPL": "EPL", "Bundesliga": "BUNDESLIGA"}
+LEAGUE_MAP = {"EPL": "EPL", "Bundesliga": "BUNDESLIGA", "La liga": "LALIGA", "Serie A": "SERIEA",
+              "Ligue 1": "LIGUE1"}
 SOURCE = "understat_kaggle"
 
 

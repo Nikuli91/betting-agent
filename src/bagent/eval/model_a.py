@@ -55,6 +55,10 @@ def training_set(h: History, league: str, t_fit: pd.Timestamp, params: dc.DCPara
         return r.assign(y_home=r["home_goals"], y_away=r["away_goals"])
     x = h.xg[h.xg["available_at"] < t_fit]
     r = r.merge(x[["match_id", "home_xg", "away_xg"]], on="match_id")
+    if params.variant == "blend":  # malli A2: maalien ja xG:n painotettu yhdistelmä
+        a = params.alpha
+        return r.assign(y_home=a * r["home_goals"] + (1 - a) * r["home_xg"],
+                        y_away=a * r["away_goals"] + (1 - a) * r["away_xg"])
     return r.assign(y_home=r["home_xg"], y_away=r["away_xg"])
 
 
