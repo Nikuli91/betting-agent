@@ -146,3 +146,32 @@ paper_gate:
     - [kerroinliikemalli, ou25]
   min_n: 300
   family_alpha: 0.05               # Bonferroni: kunkin parin LV = 1 − 0,05/6, alaraja > 0
+
+# Kokeilu A3 (docs/experiments/model_a3.md): heikommat sarjat. Käytössä vain, kun BAGENT_LEAGUE_SET=experiment.
+# Eivät kuulu paperiajoon eivätkä päivittäiseen kerroinsnapshottiin (API-kiintiö).
+experiment_leagues:
+  LEAGUE1:
+    football_data: E2
+    pool: ENG
+    tier: 3
+    odds_api: soccer_england_league1
+  LEAGUE2:
+    football_data: E3
+    pool: ENG
+    tier: 4
+    odds_api: soccer_england_league2
+  BUNDESLIGA2:
+    football_data: D2
+    pool: GER
+    tier: 2
+    odds_api: soccer_germany_bundesliga2
+  SERIEB:
+    football_data: I2
+    pool: ITA
+    tier: 2
+    odds_api: soccer_italy_serie_b
+  SEGUNDA:
+    football_data: SP2
+    pool: ESP
+    tier: 2
+    odds_api: soccer_spain_segunda_division
