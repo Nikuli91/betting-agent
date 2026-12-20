@@ -33,7 +33,7 @@ def _arrays(con, h, frame: pd.DataFrame, prm: DCParams, mkt: str):
     cols = COLS[mkt]
     ids = pa.index.intersection(e.index).intersection(c.index)
     f = frame.set_index("match_id").loc[ids]
-    groups = (f["season"].astype(int) * 1000 + f["round"].astype(int)).to_numpy()
+    groups = (f["season"].astype(str) + "_" + f["round"].astype(str)).to_numpy()
     return pa.loc[ids, cols].to_numpy(), e.loc[ids, cols].to_numpy(), c.loc[ids, cols].to_numpy(), groups
 
 
