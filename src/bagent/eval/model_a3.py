@@ -54,7 +54,7 @@ def cluster_lb(x: np.ndarray, groups: np.ndarray, q: float, n_boot: int = N_BOOT
 
 def stage2(con, h, league: str, mkt: str, prm: DCParams, s: dict, q: float) -> dict:
     fit = bt.load_frame(con, s["train"] + s["validation"], leagues=[league])
-    te = bt.load_frame(con, s["test"], leagues=[league])
+    te = bt.load_frame(con, s["test"], leagues=[league], allow_test=True)  # ennalta kirjattu kertaluonteinen testi
     A_f, E_f, C_f, _ = _arrays(con, h, fit, prm, mkt)
     w = pl.fit_w(A_f, E_f, C_f)
     A, E, C, g = _arrays(con, h, te, prm, mkt)
