@@ -12,13 +12,18 @@ ROOT = Path(os.environ.get("BAGENT_ROOT", Path(__file__).resolve().parents[2]))
 CONFIG_PATH = ROOT / "config" / "settings.yaml"
 DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
-DB_PATH = DATA_DIR / "bagent.duckdb"
+# Kokeilusarjat (BAGENT_LEAGUE_SET=experiment): oma tietokanta, jotta paperiajon data ja Elo eivät muutu.
+EXPERIMENT = os.environ.get("BAGENT_LEAGUE_SET") == "experiment"
+DB_PATH = DATA_DIR / ("bagent_experiment.duckdb" if EXPERIMENT else "bagent.duckdb")
 
 
 @lru_cache(maxsize=1)
 def settings() -> dict[str, Any]:
     with open(CONFIG_PATH, encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        cfg = yaml.safe_load(f)
+    if EXPERIMENT:  # paperiajo ja kerroinsnapshot eivät koskaan aseta tätä
+        cfg["leagues"] = {**cfg["leagues"], **cfg.get("experiment_leagues", {})}
+    return cfg
 
 
 def secret(name: str) -> str | None:
